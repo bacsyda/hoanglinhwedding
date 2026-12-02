@@ -235,7 +235,19 @@ textarea.in{height:100px;resize:vertical}
 .rsvp .btn{width:100%;margin-top:18px;background:#3A3634;border:1px solid #6E6560}
 .rsvp .msg{min-height:24px;margin:12px 0 0;font-size:13px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.wishes{margin-top:48px;max-height:340px;overflow-y:auto;padding-right:8px;display:grid;gap:26px;scrollbar-width:thin}
+.wishes{margin-top:48px;max-height:340px;overflow-y:auto;padding:14px 12px 14px 0;display:grid;gap:26px;align-content:start;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent;
+  -webkit-mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent);
+  mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+/* Chrome / Edge / Safari: thanh cuộn mảnh, bo tròn, không có mũi tên */
+@supports selector(::-webkit-scrollbar){
+  .wishes{scrollbar-width:auto;scrollbar-color:auto}
+  .wishes::-webkit-scrollbar{width:6px}
+  .wishes::-webkit-scrollbar-track{background:rgba(255,255,255,.08);border-radius:999px;margin:14px 0}
+  .wishes::-webkit-scrollbar-thumb{background:rgba(255,255,255,.4);border-radius:999px}
+  .wishes::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.7)}
+  .wishes::-webkit-scrollbar-button{display:none;width:0;height:0}
+}
 .wish b{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
 .wish b svg{flex:none;opacity:.9}
 .wish i{display:block;margin-top:4px;font-style:italic;overflow-wrap:anywhere;white-space:pre-wrap}
