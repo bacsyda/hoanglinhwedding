@@ -5,6 +5,11 @@ import Rsvp from "@/components/Rsvp";
 import GiftBox from "@/components/GiftBox";
 import { MAP_BRIDE, MAP_GROOM } from "@/lib/config";
 import { img } from "@/lib/media";
+import { getPhones } from "@/lib/settings";
+import { telHref } from "@/lib/phone";
+
+// Dựng sẵn, tự làm mới mỗi 5 phút; khi lưu số ở /admin thì làm mới ngay (revalidatePath)
+export const revalidate = 300;
 
 function PinIcon() {
   return (
@@ -22,7 +27,8 @@ function PhoneIcon() {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const phones = await getPhones();
   return (
     <>
       <Interactions />
@@ -106,7 +112,7 @@ export default function Home() {
               <p>Trung tâm tiệc cưới &amp; sự kiện Minh Hùng<br />(đ/c Cuối đường Vũ Quỳnh – phường Từ Niêm – TP. Hà Nội)</p>
               <div className="flex items-center justify-center btnn">
                 <a className="btn" href={MAP_BRIDE} target="_blank" rel="noopener"><PinIcon />Bản đồ</a>
-                <a className="btn navy" href="tel:+84000000000"><PhoneIcon />Gọi điện</a>
+                {phones.bride && <a className="btn navy" href={telHref(phones.bride)}><PhoneIcon />Gọi điện</a>}
               </div>
             </div>
             <figure className="ph" data-anim="fly-right" data-label="Ảnh nhà gái">
@@ -124,7 +130,7 @@ export default function Home() {
               <p>Nhà văn hóa Thôn Bình Minh Xã Xuân Hưng – tỉnh Ninh Bình</p>
               <div className="flex items-center justify-center btnn">
                 <a className="btn" href={MAP_GROOM} target="_blank" rel="noopener"><PinIcon />Bản đồ</a>
-                <a className="btn navy" href="tel:+84000000000"><PhoneIcon />Gọi điện</a>
+                {phones.groom && <a className="btn navy" href={telHref(phones.groom)}><PhoneIcon />Gọi điện</a>}
               </div>
             </div>
             <figure className="ph" data-anim="fly-left" data-label="Ảnh nhà trai">

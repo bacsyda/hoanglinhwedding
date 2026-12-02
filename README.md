@@ -51,4 +51,4 @@ Chưa điền Cloudinary vẫn chạy được (ảnh lấy từ `public/`). Ch�
 
 - Lời chúc hiện ngoài thiệp gồm: người chọn "tham dự" **hoặc** người có để lại lời nhắn. Ai chọn "không tham dự" mà không viết gì thì không hiện công khai (vẫn thấy ở `/admin`).
 - Muốn ẩn lời chúc không phù hợp: vào `/admin` bấm ✕ để xoá.
-- Số điện thoại 2 nút "Gọi điện" vẫn là `tel:+84000000000` (placeholder từ file gốc), sửa trong `app/page.tsx`.
+- Số điện thoại 2 nút "Gọi điện" chỉnh ngay ở `/admin` (ô "Số điện thoại nút Gọi điện"). Chưa nhập thì nút tự ẩn.

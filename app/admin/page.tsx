@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { query, type Rsvp } from "@/lib/db";
 import { img } from "@/lib/media";
-import { deleteRsvp } from "./actions";
+import { getPhones } from "@/lib/settings";
+import { deleteRsvp, savePhones } from "./actions";
 import DeleteButton from "./DeleteButton";
 import "./admin.css";
 
@@ -22,11 +23,11 @@ function fmt(d: string) {
   });
 }
 
-export default async function AdminPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
-  const { tab: t } = await searchParams;
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ tab?: string; saved?: string; err?: string }> }) {
+  const { tab: t, saved, err } = await searchParams;
   const tab: Tab = t === "yes" || t === "no" ? t : "all";
 
-  const [rows, [summary], views] = await Promise.all([
+  const [rows, [summary], views, phones] = await Promise.all([
     query<Rsvp>`select * from rsvps order by created_at desc`,
     query<{ total: number; yes_count: number; no_count: number; guests: number }>`select
           count(*)::int                                          as total,
@@ -35,6 +36,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           coalesce(sum(guests) filter (where attend), 0)::int    as guests
         from rsvps`,
     query<{ v: number }>`select value::int as v from stats where key = 'views'`,
+    getPhones(),
   ]);
 
   const list = rows.filter((r) => (tab === "yes" ? r.attend : tab === "no" ? !r.attend : true));
@@ -58,6 +60,24 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <a className="adm-btn" href="/admin/export">⬇ XUẤT CSV</a>
           <Link className="adm-btn alt" href="/" target="_blank">XEM THIỆP</Link>
         </div>
+
+        <form action={savePhones} className="adm-phones">
+          <h2>Số điện thoại nút “Gọi điện”</h2>
+          <div className="adm-phone-row">
+            <label>
+              Cô dâu <small>(Tư gia nhà gái)</small>
+              <input name="bride" defaultValue={phones.bride} inputMode="tel" autoComplete="off" placeholder="0912 345 678" />
+            </label>
+            <label>
+              Chú rể <small>(Tư gia nhà trai)</small>
+              <input name="groom" defaultValue={phones.groom} inputMode="tel" autoComplete="off" placeholder="0912 345 678" />
+            </label>
+            <button type="submit" className="adm-btn">LƯU</button>
+          </div>
+          {saved === "phone" && <p className="adm-ok">Đã lưu. Thiệp đã cập nhật số mới.</p>}
+          {err === "phone" && <p className="adm-err">Số điện thoại không hợp lệ (8–15 chữ số, có thể bắt đầu bằng +). Chưa lưu gì.</p>}
+          <p className="adm-hint">Để trống một ô thì nút “Gọi điện” tương ứng sẽ ẩn khỏi thiệp.</p>
+        </form>
 
         <nav className="adm-tabs" aria-label="Lọc">
           <Link href="/admin" className={tab === "all" ? "on" : ""}>TẤT CẢ</Link>

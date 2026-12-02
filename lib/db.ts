@@ -32,6 +32,11 @@ export function db(): Promise<Sql> {
           key   text primary key,
           value bigint not null default 0
         )`;
+      await s`
+        create table if not exists settings (
+          key   text primary key,
+          value text not null
+        )`;
     })().catch((e) => {
       ready = null;
       throw e;
