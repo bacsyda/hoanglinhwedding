@@ -44,3 +44,4 @@ button.adm-btn{border:0;cursor:pointer;font:inherit;font-weight:500}
 .adm-phone-row input{padding:10px 12px;border:1px solid #d1d5db;border-radius:6px;font:inherit;font-size:16px}
 .adm-ok{color:#15803d;margin:12px 0 0}.adm-err{color:#b91c1c;margin:12px 0 0}
 .adm-hint{color:#6b7280;font-size:14px;margin:10px 0 0}
+.adm-btn.alt.on{opacity:1;box-shadow:0 0 12px rgba(255,154,233,.5)}

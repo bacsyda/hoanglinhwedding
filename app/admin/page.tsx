@@ -23,8 +23,9 @@ function fmt(d: string) {
   });
 }
 
-export default async function AdminPage({ searchParams }: { searchParams: Promise<{ tab?: string; saved?: string; err?: string }> }) {
-  const { tab: t, saved, err } = await searchParams;
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ tab?: string; panel?: string; saved?: string; err?: string }> }) {
+  const { tab: t, panel, saved, err } = await searchParams;
+  const infoOpen = panel === "info";
   const tab: Tab = t === "yes" || t === "no" ? t : "all";
 
   const [rows, [summary], views, phones] = await Promise.all([
@@ -59,25 +60,30 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <div className="adm-actions">
           <a className="adm-btn" href="/admin/export">⬇ XUẤT CSV</a>
           <Link className="adm-btn alt" href="/" target="_blank">XEM THIỆP</Link>
+          <Link className={`adm-btn alt${infoOpen ? " on" : ""}`} href={infoOpen ? "/admin" : "/admin?panel=info"} aria-expanded={infoOpen}>
+            THAY ĐỔI THÔNG TIN
+          </Link>
         </div>
 
-        <form action={savePhones} className="adm-phones">
-          <h2>Số điện thoại nút “Gọi điện”</h2>
-          <div className="adm-phone-row">
-            <label>
-              Cô dâu <small>(Tư gia nhà gái)</small>
-              <input name="bride" defaultValue={phones.bride} inputMode="tel" autoComplete="off" placeholder="0912 345 678" />
-            </label>
-            <label>
-              Chú rể <small>(Tư gia nhà trai)</small>
-              <input name="groom" defaultValue={phones.groom} inputMode="tel" autoComplete="off" placeholder="0912 345 678" />
-            </label>
-            <button type="submit" className="adm-btn">LƯU</button>
-          </div>
-          {saved === "phone" && <p className="adm-ok">Đã lưu. Thiệp đã cập nhật số mới.</p>}
-          {err === "phone" && <p className="adm-err">Số điện thoại không hợp lệ (8–15 chữ số, có thể bắt đầu bằng +). Chưa lưu gì.</p>}
-          <p className="adm-hint">Để trống một ô thì nút “Gọi điện” tương ứng sẽ ẩn khỏi thiệp.</p>
-        </form>
+        {infoOpen && (
+          <form action={savePhones} className="adm-phones">
+            <h2>Số điện thoại nút “Gọi điện”</h2>
+            <div className="adm-phone-row">
+              <label>
+                Cô dâu <small>(Tư gia nhà gái)</small>
+                <input name="bride" defaultValue={phones.bride} inputMode="tel" autoComplete="off" placeholder="0912 345 678" />
+              </label>
+              <label>
+                Chú rể <small>(Tư gia nhà trai)</small>
+                <input name="groom" defaultValue={phones.groom} inputMode="tel" autoComplete="off" placeholder="0912 345 678" />
+              </label>
+              <button type="submit" className="adm-btn">LƯU</button>
+            </div>
+            {saved === "phone" && <p className="adm-ok">Đã lưu. Thiệp đã cập nhật số mới.</p>}
+            {err === "phone" && <p className="adm-err">Số điện thoại không hợp lệ (8–15 chữ số, có thể bắt đầu bằng +). Chưa lưu gì.</p>}
+            <p className="adm-hint">Để trống một ô thì nút “Gọi điện” tương ứng sẽ ẩn khỏi thiệp.</p>
+          </form>
+        )}
 
         <nav className="adm-tabs" aria-label="Lọc">
           <Link href="/admin" className={tab === "all" ? "on" : ""}>TẤT CẢ</Link>

@@ -16,7 +16,7 @@ export async function deleteRsvp(formData: FormData) {
 export async function savePhones(formData: FormData) {
   const bride = cleanPhone(String(formData.get("bride") ?? ""));
   const groom = cleanPhone(String(formData.get("groom") ?? ""));
-  if (bride === null || groom === null) redirect("/admin?err=phone");
+  if (bride === null || groom === null) redirect("/admin?panel=info&err=phone");
 
   for (const [key, value] of [["phone_bride", bride], ["phone_groom", groom]] as const) {
     if (value === "") {
@@ -29,5 +29,5 @@ export async function savePhones(formData: FormData) {
   }
   revalidatePath("/"); // thiệp cập nhật ngay
   revalidatePath("/admin");
-  redirect("/admin?saved=phone");
+  redirect("/admin?panel=info&saved=phone");
 }
