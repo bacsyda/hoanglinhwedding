@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { img } from "@/lib/media";
 import "./globals.css";
 
 const title = "Thiệp cưới Diệp Linh & Việt Hoàng";
 const description = "Trân trọng kính mời bạn đến chung vui cùng gia đình chúng tôi.";
 
+// Link tuyệt đối cho ảnh OG: ưu tiên NEXT_PUBLIC_SITE_URL, nếu không thì tự lấy domain production của Vercel
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title,
   description,
   openGraph: {
@@ -13,10 +20,9 @@ export const metadata: Metadata = {
     description,
     type: "website",
     locale: "vi_VN",
-    images: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
-      ? [{ url: img("images/BDC_9865.jpg", 1200) }]
-      : undefined,
+    // ảnh OG lấy tự động từ app/opengraph-image.jpg
   },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };

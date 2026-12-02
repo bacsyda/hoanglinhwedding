@@ -15,6 +15,7 @@ Next.js (App Router) + Postgres (Neon) + Cloudinary, deploy trên Vercel.
 | `proxy.ts` | Khoá `/admin` bằng mật khẩu (Basic Auth) |
 | `lib/config.ts` | Ngày cưới, danh sách ảnh album, tài khoản nhận quà, link bản đồ |
 | `lib/media.ts` | Tạo link ảnh/nhạc: có Cloudinary thì dùng Cloudinary, chưa có thì dùng `/public` |
+| `app/icon.png`, `apple-icon.png`, `favicon.ico`, `opengraph-image.jpg`, `twitter-image.jpg` | Favicon + ảnh xem trước khi chia sẻ link (Zalo/Facebook/iMessage). Thay file cùng tên là đổi ảnh |
 | `scripts/upload-cloudinary.mjs` | Đẩy `public/images` + `public/music` lên Cloudinary |
 
 Bảng Postgres (`rsvps`, `stats`) **tự được tạo** ở lần gọi API đầu tiên, không cần chạy migration.
@@ -42,6 +43,7 @@ Chưa điền Cloudinary vẫn chạy được (ảnh lấy từ `public/`). Ch�
    - `ADMIN_PASSWORD` (mật khẩu vào `/admin`)
    - `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`
    - `NEXT_PUBLIC_CLOUDINARY_FOLDER` = `wedding`
+   - `NEXT_PUBLIC_SITE_URL` = domain thật nếu bạn gắn domain riêng (ảnh OG dùng link này)
    (Không cần đưa `CLOUDINARY_API_KEY/SECRET` lên Vercel.)
 6. Deploy / Redeploy. Vào `https://<domain>/admin`, user nhập gì cũng được, mật khẩu là `ADMIN_PASSWORD`.
 
