@@ -109,7 +109,7 @@ export default async function Home() {
               <div>10h00</div>
               <div className="dt"><b>Thứ Sáu</b><i>11</i><i>/</i><i>12</i><b>2026</b></div>
               <p className="lunar">03/11/2026 (âm lịch)</p>
-              <p>Trung tâm tiệc cưới &amp; sự kiện Minh Hùng<br />(đ/c Cuối đường Vũ Quỳnh – phường Từ Niêm – TP. Hà Nội)</p>
+              <p>Trung tâm tiệc cưới &amp; sự kiện Minh Hùng<br />(đ/c Cuối đường Vũ Quỳnh – phường Từ Liêm – TP. Hà Nội)</p>
               <div className="flex items-center justify-center btnn">
                 <a className="btn" href={MAP_BRIDE} target="_blank" rel="noopener"><PinIcon />Bản đồ</a>
                 {phones.bride && <a className="btn navy" href={telHref(phones.bride)}><PhoneIcon />Gọi điện</a>}
